@@ -26,15 +26,30 @@ const SERVICO_SELECT = `
   INNER JOIN usuarios u ON u.id = p.usuario_id
 `;
 
-// Listar serviços — admin vê todos, demais só os aprovados
+// Listar serviços — admin vê todos; prestador vê os aprovados + todos os seus
+// (mesmo pendentes/rejeitados); demais usuários só veem os aprovados
 router.get('/', requireAuth, async (req: AuthenticatedRequest, res) => {
   try {
-    const isAdmin = req.user!.role === 'admin';
+    const { role, id } = req.user!;
+
+    let where = '';
+    const params: any[] = [];
+
+    if (role === 'admin') {
+      where = '';
+    } else if (role === 'prestador') {
+      // Aprovados de todos OU qualquer serviço do próprio prestador
+      where = "WHERE s.status = 'aprovado' OR p.usuario_id = ?";
+      params.push(id);
+    } else {
+      where = "WHERE s.status = 'aprovado'";
+    }
 
     const servicos = await allQuery(
       `${SERVICO_SELECT}
-      ${isAdmin ? '' : "WHERE s.status = 'aprovado'"}
-      ORDER BY s.id DESC`
+      ${where}
+      ORDER BY s.id DESC`,
+      params
     );
 
     return res.json({
@@ -204,13 +219,24 @@ router.post('/', requireAuth, requireRole('prestador', 'admin'), async (req: Aut
 router.get('/:id', requireAuth, async (req: AuthenticatedRequest, res) => {
   try {
     const { id } = req.params;
-    const isAdmin = req.user!.role === 'admin';
+    const { role, id: userId } = req.user!;
+
+    // admin vê qualquer um; prestador vê aprovados ou os seus; demais só aprovados
+    let visibilidade = '';
+    const params: any[] = [parseInt(id)];
+
+    if (role === 'prestador') {
+      visibilidade = "AND (s.status = 'aprovado' OR p.usuario_id = ?)";
+      params.push(userId);
+    } else if (role !== 'admin') {
+      visibilidade = "AND s.status = 'aprovado'";
+    }
 
     const servico = await getQuery(
       `${SERVICO_SELECT}
       WHERE s.id = ?
-      ${isAdmin ? '' : "AND s.status = 'aprovado'"}`,
-      [parseInt(id)]
+      ${visibilidade}`,
+      params
     );
 
     if (!servico) {

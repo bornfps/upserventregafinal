@@ -124,6 +124,7 @@ export const ServicosScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
           try {
             await removerServico(id);
             await carregar();
+            Alert.alert('Serviço excluído', 'O serviço foi removido com sucesso.');
           } catch {
             Alert.alert('Erro', 'Falha ao excluir serviço');
           }

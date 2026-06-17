@@ -170,3 +170,22 @@ npm run build
 - **SQLite** - Banco de dados
 - **bcryptjs** - Hash de senhas
 - **CORS** - Cross-Origin Resource Sharing
+
+
+# Fluxo para testes:
+
+
+- Primeiro perfil criado = admin
+- Depois criar outro que vai vim como usuario (ID 2)
+- Voltar pro perfil de admin o id 2 como prestador
+- criar outro perfil (usuario)
+- testar funcionalidades.
+
+contas já criadas:
+
+  • Admin .......... admin@upserv.com
+  • Cliente ........ cliente@upserv.com   (pedidos, favoritos, endereços, carteira)
+  • Prestador demo . joao@upserv.com      (serviços aprovados, 1 pendente, 1 rejeitado)
+  • Prestadores .... maria@upserv.com, carlos@upserv.com, ana@upserv.com
+
+  (senha de todas: "123456"):

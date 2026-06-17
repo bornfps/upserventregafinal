@@ -27,7 +27,12 @@ export const servicos = sqliteTable('servicos', {
     .notNull()
     .references(() => prestadores.id, { onDelete: 'cascade' }),
   nome: text('nome').notNull(),
+  descricao: text('descricao'),
   preco: real('preco').notNull(),
+  status: text('status').notNull().default('aprovado'),
+  motivo: text('motivo'),
+  analisado_por: integer('analisado_por').references(() => usuarios.id, { onDelete: 'set null' }),
+  analisado_em: text('analisado_em'),
   criado_em: text('criado_em').default(new Date().toISOString()),
 });
 
