@@ -5,9 +5,13 @@ Aplicativo de marketplace de serviços com sistema de 3 tipos de usuário: **adm
 # Integrantes:
 
 Arthur Lima Gomes (Testes e Documentação): UC24200432
+
 Guilherme do Couto (Apresentação): Uc24201065
+
 Tiago Alexsander (Front-End): Uc24200575
+
 João Pedro (Back-End): UC24200389
+
 Caio Victor (não fez nada durante todo o projeto.)
 
 ## Stack
